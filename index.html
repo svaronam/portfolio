@@ -330,7 +330,7 @@ dialog.lb::backdrop { background: rgba(6, 8, 11, .95) }
         <div class="line"><span class="k">Exp.</span><span class="v">5+ años</span></div>
         <div class="line"><span class="k">Formación</span><span class="v">Ing. Informática · UC</span></div>
         <div class="line"><span class="k">Homelab</span><span class="v">2 × Raspberry Pi 3 B+</span></div>
-        <div class="line"><span class="k">Servicios</span><span class="v">9 en ejecución continua</span></div>
+        <div class="line"><span class="k">Servicios</span><span class="v">10 en ejecución continua</span></div>
         <div class="line"><span class="k">Red</span><span class="v">Tailscale (VPN)</span></div>
         <div class="line"><span class="k">Idiomas</span><span class="v">Español · Inglés B2</span></div>
         <div class="dots" role="group" aria-label="Color de acento"><button type="button" data-accent="raspberry" style="background:#F2557F" aria-label="Color frambuesa" aria-pressed="true"></button><button type="button" data-accent="amber" style="background:#E9B04F" aria-label="Color ámbar" aria-pressed="false"></button><button type="button" data-accent="green" style="background:#4CC38A" aria-label="Color verde" aria-pressed="false"></button><button type="button" data-accent="blue" style="background:#5AA9F0" aria-label="Color azul" aria-pressed="false"></button><button type="button" data-accent="violet" style="background:#A98BF0" aria-label="Color violeta" aria-pressed="false"></button><button type="button" data-accent="slate" style="background:#A3ADBD" aria-label="Color gris" aria-pressed="false"></button></div>
@@ -408,6 +408,7 @@ dialog.lb::backdrop { background: rgba(6, 8, 11, .95) }
             <tr><td><a href="#p-oporadar">oporadar.service</a></td><td>homelab2</td><td class="on">running</td><td>radar de boletines oficiales</td></tr>
             <tr><td><a href="#p-gsialerta">gsialerta.service</a></td><td>homelab2</td><td class="on">running</td><td>notas y puesto en la oposición</td></tr>
             <tr><td><a href="#p-diecast">diecast-radar.service</a></td><td>homelab2</td><td class="on">running</td><td>lanzamientos de coleccionismo</td></tr>
+            <tr><td><a href="#p-garaje64">garaje64.service</a></td><td>homelab2</td><td class="on">running</td><td>colección tasada a diario</td></tr>
           </tbody>
         </table>
       </div>
@@ -577,6 +578,31 @@ dialog.lb::backdrop { background: rgba(6, 8, 11, .95) }
           </ul>
           <div class="chips"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">BeautifulSoup</span><span class="chip">curl_cffi</span><span class="chip">Tesseract</span><span class="chip">Kotlin</span></div>
           <div class="links"><a class="btn" href="https://github.com/svaronam/diecast-radar" target="_blank" rel="noopener">Ver repositorio →</a></div>
+        </div>
+      </article>
+
+      <article class="proj" id="p-garaje64">
+        <div class="gal" data-gal>
+          <button class="shot" type="button" aria-label="Ampliar captura"><img src="img/garaje64-cartera.webp" alt="Cartera de Garaje64 con el valor de la colección y el gráfico de tres meses" loading="lazy"><span class="zoom">ampliar</span></button>
+          <div class="thumbs">
+            <button type="button" aria-current="true" data-src="img/garaje64-cartera.webp" data-cap="Valor de la colección y su evolución" aria-label="Cartera"><img src="img/garaje64-cartera.webp" alt=""></button>
+            <button type="button" data-src="img/garaje64-filtro.webp" data-cap="Filtrado por marcas, consultando un día" aria-label="Filtro"><img src="img/garaje64-filtro.webp" alt=""></button>
+            <button type="button" data-src="img/garaje64-posiciones.webp" data-cap="Posiciones con su variación" aria-label="Posiciones"><img src="img/garaje64-posiciones.webp" alt=""></button>
+            <button type="button" data-src="img/garaje64-detalle.webp" data-cap="Histórico y última tasación de una pieza" aria-label="Detalle"><img src="img/garaje64-detalle.webp" alt=""></button>
+          </div>
+          <p class="cap">Valor de la colección y su evolución</p>
+        </div>
+        <div class="info">
+          <div class="unit">● garaje64.service <span class="st">active (running)</span></div>
+          <h3>Garaje64</h3>
+          <p class="desc">Gestor de mi colección de coches a escala 1:64 que la tasa cada día como una cartera de acciones, con precios reales de segunda mano y un gráfico que se puede filtrar por marca.</p>
+          <ul>
+            <li>Tasación diaria en <b>Wallapop, Vinted y eBay (UE)</b>: descarta lotes y precios atípicos por rango intercuartílico y separa las variantes caras (TH, STH, RLC).</li>
+            <li>Foto diaria de la colección en SQLite: la variación mide el <b>mercado, no las compras</b>, y el histórico sobrevive a ventas y bajas.</li>
+            <li>Catálogo importado de las wikis y <b>escáner por foto con IA</b> (Gemini) que propone el modelo para añadirlo con un toque.</li>
+          </ul>
+          <div class="chips"><span class="chip">Python</span><span class="chip">SQLite</span><span class="chip">SVG</span><span class="chip">Gemini API</span><span class="chip">eBay API</span><span class="chip">Kotlin</span></div>
+          <div class="links"><a class="btn" href="https://github.com/svaronam/Garaje64" target="_blank" rel="noopener">Ver repositorio →</a></div>
         </div>
       </article>
 
