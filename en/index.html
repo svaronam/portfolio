@@ -249,6 +249,23 @@ section { padding-block: 72px 8px }
 .citem .v { font: 14px var(--mono); color: var(--fg); flex: 1; min-width: 0; overflow-wrap: anywhere; user-select: all; text-decoration: none }
 a.citem:hover { border-color: var(--line-2) }
 a.citem:hover .v { color: var(--accent) }
+.cform { grid-column: 1 / -1; border-top: 1px dashed var(--line-2); padding-top: 26px; display: grid; gap: 14px }
+.cform .hd { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap }
+.cform .hd b { font: 600 18px var(--sans) }
+.cform .hd span { font: 12px var(--mono); color: var(--mut) }
+.cform .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px }
+.cform label { display: grid; gap: 6px; font: 12px var(--mono); color: var(--mut) }
+.cform input, .cform textarea { font: 15px var(--sans); color: var(--fg); background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; width: 100%; min-width: 0 }
+.cform textarea { min-height: 130px; resize: vertical; line-height: 1.5 }
+.cform input:focus, .cform textarea:focus { outline: none; border-color: var(--accent) }
+.cform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden }
+.cform .ft { display: flex; align-items: center; gap: 14px; flex-wrap: wrap }
+.cform button { font: 600 14px var(--mono); min-height: 44px; padding: 0 20px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent, #0b0d10); cursor: pointer }
+.cform button:disabled { opacity: .6; cursor: default }
+.cform .st { font: 13px var(--mono); color: var(--fg-2) }
+.cform .st.ok { color: #4CC38A }
+.cform .st.err { color: #F2667A }
+@media (max-width: 640px) { .cform .two { grid-template-columns: minmax(0, 1fr) } }
 .copy { font: 12px var(--mono); min-height: 36px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--line-2); background: var(--surface); color: var(--fg); cursor: pointer; flex: none }
 
 footer { padding-block: 48px 36px; color: var(--mut); font: 13px var(--mono); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap }
@@ -664,6 +681,16 @@ dialog.lb::backdrop { background: rgba(6, 8, 11, .95) }
         <a class="citem" href="https://linkedin.com/in/sergio-varona-madrid" target="_blank" rel="noopener"><span class="k">linkedin</span><span class="v">in/sergio-varona-madrid</span></a>
         <a class="citem" href="https://github.com/svaronam" target="_blank" rel="noopener"><span class="k">github</span><span class="v">github.com/svaronam</span></a>
       </div>
+      <form class="cform" id="cform" novalidate>
+        <div class="hd"><b>Send me a message</b><span>I'll reply to the email you enter</span></div>
+        <div class="two">
+          <label>name<input name="name" autocomplete="name" maxlength="80" placeholder="Your name"></label>
+          <label>your email<input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="so I can reply"></label>
+        </div>
+        <label>message<textarea name="message" required maxlength="4000" placeholder="Tell me: a job offer, a question about a project…"></textarea></label>
+        <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="ft"><button type="submit">Send message</button><span class="st" id="cst" role="status" aria-live="polite"></span></div>
+      </form>
     </div>
   </section>
 
@@ -736,6 +763,38 @@ dialog.lb::backdrop { background: rgba(6, 8, 11, .95) }
     try { navigator.clipboard.writeText(mail.textContent.trim()).then(done, fallback) } catch { fallback() }
   });
 })();
+
+  // ---- formulario de contacto: Web3Forms (si hay clave) o, si no, abre el correo con el mensaje escrito
+  (() => {
+    const KEY = '';  // clave de acceso de web3forms.com (es pública por diseño; no da acceso a tu correo)
+    const DEST = 'svaronamadrid@outlook.com';
+    const f = document.getElementById('cform'), st = document.getElementById('cst');
+    if (!f) return;
+    const msg = (t, c = '') => { st.textContent = t; st.className = 'st ' + c };
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(f));
+      if (d.botcheck) return;
+      if (!/^\S+@\S+\.\S+$/.test(d.email || '') || !(d.message || '').trim()) return msg('Please fill in your email and the message.', 'err');
+      if (!KEY) {
+        const body = `${d.message}\n\n— ${d.name || ''} <${d.email}>`;
+        location.href = `mailto:${DEST}?subject=${encodeURIComponent('Message from the portfolio')}&body=${encodeURIComponent(body)}`;
+        return msg('Your email app has opened with the message ready to send.');
+      }
+      const btn = f.querySelector('button'); btn.disabled = true; msg('Sending…');
+      try {
+        const r = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ access_key: KEY, subject: 'Message from the portfolio' + (d.name ? ' · ' + d.name : ''), from_name: 'Portfolio',
+                                 name: d.name, email: d.email, replyto: d.email, message: d.message })
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.success) throw new Error(j.message || r.status);
+        f.reset(); msg("Message sent! I'll get back to you as soon as possible.", 'ok');
+      } catch { msg("It couldn't be sent. Email me directly at" + ' ' + DEST, 'err') }
+      finally { btn.disabled = false }
+    });
+  })();
 </script>
 
 </body>
