@@ -779,6 +779,7 @@ dialog.lb::backdrop { background: rgba(6, 8, 11, .95) }
       // sin clave, o si el envío falla (límite del mes, servicio caído…): su propio correo, con el mensaje ya escrito
       const correo = aviso => {
         const body = `${d.message}\n\n— ${d.name || ''} <${d.email}>`;
+        window.__gc && __gc('contacto/formulario-correo', 'Formulario por su correo');
         location.href = `mailto:${DEST}?subject=${encodeURIComponent('Mensaje desde el portfolio')}&body=${encodeURIComponent(body)}`;
         msg(aviso);
       };
@@ -792,12 +793,37 @@ dialog.lb::backdrop { background: rgba(6, 8, 11, .95) }
         });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || !j.success) throw new Error(j.message || r.status);
-        f.reset(); msg('¡Mensaje enviado! Te respondo lo antes posible.', 'ok');
+        f.reset(); window.__gc && __gc('contacto/formulario-enviado', 'Envió el formulario'); msg('¡Mensaje enviado! Te respondo lo antes posible.', 'ok');
       } catch { correo('No se ha podido enviar desde la web: se ha abierto tu correo con el mensaje listo para enviar.') }
       finally { btn.disabled = false }
     });
   })();
+
+  // ---- estadísticas (GoatCounter, sin cookies): visitas y acciones. Para no contarte a ti: abre la web con #toggle-goatcounter
+  (() => {
+    const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+    const gc = (path, title) => { try { window.goatcounter && goatcounter.count && goatcounter.count({ path: lang + '/' + path, title: title || path, event: true }) } catch {} };
+    window.__gc = gc;
+    const una = new Set(), unaVez = (k, t) => { if (!una.has(k)) { una.add(k); gc(k, t) } };
+    document.addEventListener('click', e => {
+      const proj = e.target.closest('article.proj'), id = proj ? proj.id.replace(/^p-/, '') : null;
+      const a = e.target.closest('a[href]');
+      if (e.target.closest('#copyMail')) return gc('contacto/copiar-email', 'Copió el email');
+      if (e.target.closest('.lang a')) return gc('idioma/' + (e.target.closest('a').hreflang || '?'), 'Cambió de idioma');
+      if (proj && e.target.closest('[data-gal], .gal, button[data-src]')) return unaVez('proyecto/' + id + '/capturas', 'Miró capturas de ' + id);
+      if (a && /^https?:/.test(a.href) && a.host !== location.host) {
+        if (proj) return gc('proyecto/' + id + '/enlace', 'Abrió ' + a.host + ' de ' + id);
+        return gc('salida/' + a.host.replace(/^www\./, ''), 'Abrió ' + a.host);
+      }
+    }, true);
+    // hasta dónde baja: una vez por visita y sección
+    const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(x => {
+      if (x.isIntersecting) { unaVez('llego/' + x.target.id, 'Llegó a ' + x.target.id); io.unobserve(x.target) }
+    }), { threshold: 0.35 });
+    if (io) document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
+  })();
 </script>
 
+<script data-goatcounter="https://svaronam.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
