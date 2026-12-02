@@ -776,11 +776,13 @@ dialog.lb::backdrop { background: rgba(6, 8, 11, .95) }
       const d = Object.fromEntries(new FormData(f));
       if (d.botcheck) return;
       if (!/^\S+@\S+\.\S+$/.test(d.email || '') || !(d.message || '').trim()) return msg('Please fill in your email and the message.', 'err');
-      if (!KEY) {
+      // sin clave, o si el envío falla (límite del mes, servicio caído…): su propio correo, con el mensaje ya escrito
+      const correo = aviso => {
         const body = `${d.message}\n\n— ${d.name || ''} <${d.email}>`;
         location.href = `mailto:${DEST}?subject=${encodeURIComponent('Message from the portfolio')}&body=${encodeURIComponent(body)}`;
-        return msg('Your email app has opened with the message ready to send.');
-      }
+        msg(aviso);
+      };
+      if (!KEY) return correo('Your email app has opened with the message ready to send.');
       const btn = f.querySelector('button'); btn.disabled = true; msg('Sending…');
       try {
         const r = await fetch('https://api.web3forms.com/submit', {
@@ -791,7 +793,7 @@ dialog.lb::backdrop { background: rgba(6, 8, 11, .95) }
         const j = await r.json().catch(() => ({}));
         if (!r.ok || !j.success) throw new Error(j.message || r.status);
         f.reset(); msg("Message sent! I'll get back to you as soon as possible.", 'ok');
-      } catch { msg("It couldn't be sent. Email me directly at" + ' ' + DEST, 'err') }
+      } catch { correo("It couldn't be sent from the website: your email app has opened with the message ready to send.") }
       finally { btn.disabled = false }
     });
   })();

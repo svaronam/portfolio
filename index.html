@@ -776,11 +776,13 @@ dialog.lb::backdrop { background: rgba(6, 8, 11, .95) }
       const d = Object.fromEntries(new FormData(f));
       if (d.botcheck) return;
       if (!/^\S+@\S+\.\S+$/.test(d.email || '') || !(d.message || '').trim()) return msg('Rellena tu email y el mensaje.', 'err');
-      if (!KEY) {
+      // sin clave, o si el envío falla (límite del mes, servicio caído…): su propio correo, con el mensaje ya escrito
+      const correo = aviso => {
         const body = `${d.message}\n\n— ${d.name || ''} <${d.email}>`;
         location.href = `mailto:${DEST}?subject=${encodeURIComponent('Mensaje desde el portfolio')}&body=${encodeURIComponent(body)}`;
-        return msg('Se ha abierto tu programa de correo con el mensaje listo para enviar.');
-      }
+        msg(aviso);
+      };
+      if (!KEY) return correo('Se ha abierto tu programa de correo con el mensaje listo para enviar.');
       const btn = f.querySelector('button'); btn.disabled = true; msg('Enviando…');
       try {
         const r = await fetch('https://api.web3forms.com/submit', {
@@ -791,7 +793,7 @@ dialog.lb::backdrop { background: rgba(6, 8, 11, .95) }
         const j = await r.json().catch(() => ({}));
         if (!r.ok || !j.success) throw new Error(j.message || r.status);
         f.reset(); msg('¡Mensaje enviado! Te respondo lo antes posible.', 'ok');
-      } catch { msg('No se ha podido enviar. Escríbeme directamente a' + ' ' + DEST, 'err') }
+      } catch { correo('No se ha podido enviar desde la web: se ha abierto tu correo con el mensaje listo para enviar.') }
       finally { btn.disabled = false }
     });
   })();
