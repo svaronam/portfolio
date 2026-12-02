@@ -496,25 +496,27 @@ dialog.lb::backdrop { background: rgba(6, 8, 11, .95) }
 
       <article class="proj" id="p-opotest">
         <div class="gal" data-gal>
-          <button class="shot" type="button" aria-label="Ampliar captura"><img src="img/opotest-pregunta.webp" alt="Pregunta corregida en OpoTest con explicación y fuentes" loading="lazy"><span class="zoom">ampliar</span></button>
+          <button class="shot" type="button" aria-label="Ampliar captura"><img src="img/opotest-hoy.webp" alt="Pantalla Hoy de OpoTest con el calendario de constancia y la sesión del día" loading="lazy"><span class="zoom">ampliar</span></button>
           <div class="thumbs">
-            <button type="button" aria-current="true" data-src="img/opotest-pregunta.webp" data-cap="Pregunta corregida con explicación y fuentes" aria-label="Pregunta corregida"><img src="img/opotest-pregunta.webp" alt=""></button>
-            <button type="button" data-src="img/opotest-hoy.webp" data-cap="Objetivo diario y accesos rápidos" aria-label="Hoy"><img src="img/opotest-hoy.webp" alt=""></button>
-            <button type="button" data-src="img/opotest-test.webp" data-cap="Nuevo test y generación con IA" aria-label="Nuevo test"><img src="img/opotest-test.webp" alt=""></button>
-            <button type="button" data-src="img/opotest-repaso.webp" data-cap="Repaso espaciado de las falladas" aria-label="Repaso"><img src="img/opotest-repaso.webp" alt=""></button>
+            <button type="button" aria-current="true" data-src="img/opotest-hoy.webp" data-cap="Calendario de constancia y sesión del día" aria-label="Hoy"><img src="img/opotest-hoy.webp" alt=""></button>
+            <button type="button" data-src="img/opotest-pregunta.webp" data-cap="Pregunta corregida con temario, internet e IA" aria-label="Pregunta"><img src="img/opotest-pregunta.webp" alt=""></button>
+            <button type="button" data-src="img/opotest-buscar.webp" data-cap="Buscador global sin tildes ni orden" aria-label="Buscador"><img src="img/opotest-buscar.webp" alt=""></button>
+            <button type="button" data-src="img/opotest-progreso.webp" data-cap="Nota estimada con la fórmula del examen" aria-label="Progreso"><img src="img/opotest-progreso.webp" alt=""></button>
+            <button type="button" data-src="img/opotest-vf.webp" data-cap="Verdadero o falso para ratos muertos" aria-label="Verdadero o falso"><img src="img/opotest-vf.webp" alt=""></button>
           </div>
-          <p class="cap">Pregunta corregida con explicación y fuentes</p>
+          <p class="cap">Calendario de constancia y sesión del día</p>
         </div>
         <div class="info">
           <div class="unit">● opotest.service <span class="st">active (running)</span></div>
           <h3>OpoTest TIC</h3>
-          <p class="desc">Plataforma de tests de aprendizaje continuo para las oposiciones TIC de la Administración (A1, A2 y C1). Combina un banco de preguntas, el temario indexado y preguntas generadas con IA.</p>
+          <p class="desc">Plataforma de estudio a medida para las oposiciones TIC de la Administración (A1, A2 y C1), autoalojada en una Raspberry Pi con web y app Android. Une banco de preguntas, temario indexado, BOE consolidado y dos motores de IA.</p>
           <ul>
-            <li><b>Repaso espaciado</b>: cada fallada vuelve a los 1, 3, 7, 15 y 30 días.</li>
-            <li>Preguntas nuevas con <b>Gemini</b>, centradas en los temas que peor llevas. Un segundo modelo las resuelve a ciegas y <b>descarta las ambiguas</b>.</li>
-            <li>Temario en PDF indexado y buscable, con <b>OCR</b> para los documentos escaneados.</li>
+            <li><b>Sesión del día</b> que encadena falladas, fichas y preguntas nuevas de los temas flojos, con <b>repaso espaciado FSRS</b> y nota estimada con la penalización del examen.</li>
+            <li><b>IA híbrida</b>: Gemini en la nube y un <b>modelo local con Ollama</b> en un portátil con GPU (por Tailscale) que precarga explicaciones con esquemas y cubre a Gemini cuando se agota la cuota.</li>
+            <li>Corrección del <b>supuesto práctico</b> con la rúbrica del INAP, <b>leyes por artículos</b> desde los datos abiertos del BOE y buscador global sobre preguntas, leyes y temario con OCR.</li>
+            <li>Se <b>actualiza sola desde la app</b> (servidor por git y APK firmada en GitHub Actions), solo con versiones que pasan una <b>prueba de humo</b>, y con vuelta atrás en un toque.</li>
           </ul>
-          <div class="chips"><span class="chip">Python</span><span class="chip">Starlette</span><span class="chip">SQLite</span><span class="chip">Gemini API</span><span class="chip">Tesseract</span><span class="chip">Android</span></div>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Starlette</span><span class="chip">SQLite FTS5</span><span class="chip">Gemini API</span><span class="chip">Ollama</span><span class="chip">Android</span><span class="chip">GitHub Actions</span></div>
           <div class="links"><a class="btn" href="https://github.com/svaronam/opotest" target="_blank" rel="noopener">Ver repositorio →</a></div>
         </div>
       </article>

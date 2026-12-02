@@ -496,25 +496,27 @@ dialog.lb::backdrop { background: rgba(6, 8, 11, .95) }
 
       <article class="proj" id="p-opotest">
         <div class="gal" data-gal>
-          <button class="shot" type="button" aria-label="Enlarge screenshot"><img src="../img/opotest-pregunta.webp" alt="Graded OpoTest question with explanation and sources" loading="lazy"><span class="zoom">enlarge</span></button>
+          <button class="shot" type="button" aria-label="Enlarge screenshot"><img src="../img/opotest-hoy.webp" alt="OpoTest Today screen with the streak calendar and the daily session" loading="lazy"><span class="zoom">zoom</span></button>
           <div class="thumbs">
-            <button type="button" aria-current="true" data-src="../img/opotest-pregunta.webp" data-cap="Graded question with explanation and sources" aria-label="Graded question"><img src="../img/opotest-pregunta.webp" alt=""></button>
-            <button type="button" data-src="../img/opotest-hoy.webp" data-cap="Daily goal and shortcuts" aria-label="Today"><img src="../img/opotest-hoy.webp" alt=""></button>
-            <button type="button" data-src="../img/opotest-test.webp" data-cap="New quiz and AI generation" aria-label="New quiz"><img src="../img/opotest-test.webp" alt=""></button>
-            <button type="button" data-src="../img/opotest-repaso.webp" data-cap="Spaced review of missed questions" aria-label="Review"><img src="../img/opotest-repaso.webp" alt=""></button>
+            <button type="button" aria-current="true" data-src="../img/opotest-hoy.webp" data-cap="Streak calendar and daily session" aria-label="Today"><img src="../img/opotest-hoy.webp" alt=""></button>
+            <button type="button" data-src="../img/opotest-pregunta.webp" data-cap="Graded question with syllabus, web and AI sources" aria-label="Question"><img src="../img/opotest-pregunta.webp" alt=""></button>
+            <button type="button" data-src="../img/opotest-buscar.webp" data-cap="Accent-insensitive global search" aria-label="Search"><img src="../img/opotest-buscar.webp" alt=""></button>
+            <button type="button" data-src="../img/opotest-progreso.webp" data-cap="Estimated grade using the exam formula" aria-label="Progress"><img src="../img/opotest-progreso.webp" alt=""></button>
+            <button type="button" data-src="../img/opotest-vf.webp" data-cap="True or false for spare minutes" aria-label="True or false"><img src="../img/opotest-vf.webp" alt=""></button>
           </div>
-          <p class="cap">Graded question with explanation and sources</p>
+          <p class="cap">Streak calendar and daily session</p>
         </div>
         <div class="info">
           <div class="unit">● opotest.service <span class="st">active (running)</span></div>
           <h3>OpoTest TIC</h3>
-          <p class="desc">A continuous-learning quiz platform for Spain's public-sector IT civil service exams (A1, A2 and C1). It combines a question bank, the indexed syllabus and AI-generated questions.</p>
+          <p class="desc">A custom study platform for Spain's public-sector IT civil service exams (A1, A2 and C1), self-hosted on a Raspberry Pi with a web app and an Android app. It brings together a question bank, the indexed syllabus, the consolidated official gazette and two AI engines.</p>
           <ul>
-            <li><b>Spaced repetition</b>: every missed question comes back after 1, 3, 7, 15 and 30 days.</li>
-            <li>New questions with <b>Gemini</b>, focused on the weakest topics. A second model solves them blind and <b>discards ambiguous ones</b>.</li>
-            <li>Searchable, indexed PDF syllabus, with <b>OCR</b> for scanned documents.</li>
+            <li><b>Daily session</b> chaining missed questions, flashcards and new questions from weak topics, with <b>FSRS spaced repetition</b> and an estimated grade using the exam's negative marking.</li>
+            <li><b>Hybrid AI</b>: Gemini in the cloud plus a <b>local model on Ollama</b> running on a GPU laptop (over Tailscale) that pre-generates explanations with diagrams and takes over when the Gemini quota runs out.</li>
+            <li>Grades the <b>written case study</b> against the official rubric, turns <b>laws into article-by-article questions</b> from the official gazette's open data, and offers global search over questions, laws and an OCR'd syllabus.</li>
+            <li><b>Self-updating from the app</b> (server via git, signed APK built by GitHub Actions), installing only versions that pass a <b>smoke test</b>, with one-tap rollback.</li>
           </ul>
-          <div class="chips"><span class="chip">Python</span><span class="chip">Starlette</span><span class="chip">SQLite</span><span class="chip">Gemini API</span><span class="chip">Tesseract</span><span class="chip">Android</span></div>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Starlette</span><span class="chip">SQLite FTS5</span><span class="chip">Gemini API</span><span class="chip">Ollama</span><span class="chip">Android</span><span class="chip">GitHub Actions</span></div>
           <div class="links"><a class="btn" href="https://github.com/svaronam/opotest" target="_blank" rel="noopener">View repository →</a></div>
         </div>
       </article>
